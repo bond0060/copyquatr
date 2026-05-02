@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-05-02T03:12:42.859Z",
+  "items": [
+    {
+      "companyId": "kweichow",
+      "title": "业绩说明会",
+      "period": "2025 年报",
+      "kind": "earnings_call",
+      "date": "2026-04-10",
+      "time": null,
+      "timezone": null,
+      "sourceType": "fallback_catalog",
+      "sourceUrl": "https://www.sse.com.cn/disclosure/listedinfo/announcement/",
+      "officialUrl": "https://www.sse.com.cn/disclosure/listedinfo/announcement/"
+    },
+    {
+      "companyId": "tencent",
+      "title": "Results announcement",
+      "period": "Tencent 2026 First Quarter Results Announcement",
+      "kind": "earnings_release_or_call",
+      "date": "2026-05-13",
+      "time": "20:00",
+      "timezone": "Asia/Hong_Kong",
+      "sourceType": "fallback_catalog",
+      "sourceUrl": "https://www.tencent.com/en-us/investors.html",
+      "officialUrl": "https://www.tencent.com/en-us/investors.html"
+    },
+    {
+      "companyId": "china_gold_intl",
+      "title": "Board meeting / Q1 results window",
+      "period": "Q1 2026",
+      "kind": "earnings_release_window",
+      "date": "2026-05-14",
+      "time": null,
+      "timezone": "Asia/Hong_Kong",
+      "sourceType": "public_report_estimate",
+      "sourceUrl": "https://www.chinagoldintl.com/investors/",
+      "officialUrl": "https://www.chinagoldintl.com/investors/"
+    },
+    {
+      "companyId": "alibaba",
+      "title": "Earnings call",
+      "period": "Q4 FY2025",
+      "kind": "earnings_call",
+      "date": "2026-05-15",
+      "time": null,
+      "timezone": null,
+      "sourceType": "fallback_catalog",
+      "sourceUrl": "https://www.alibabagroup.com/en/ir",
+      "officialUrl": "https://www.alibabagroup.com/en/ir"
+    },
+    {
+      "companyId": "apple",
+      "title": "Earnings call",
+      "period": "Q3 FY2026",
+      "kind": "earnings_call",
+      "date": "2026-07-30",
+      "time": null,
+      "timezone": null,
+      "sourceType": "fallback_catalog",
+      "sourceUrl": "https://www.apple.com/investor/",
+      "officialUrl": "https://www.apple.com/investor/"
+    }
+  ]
+}
