@@ -7,3 +7,7 @@ dist
 .env.*
 .idea
 .vscode
+
+# Reference screenshots (local only; not part of the web app)
+IMG_*.PNG
+IMG_*.png
