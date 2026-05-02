@@ -49,13 +49,11 @@ Use SSH if you prefer: `git@github.com:<you>/<repo>.git`
 
 This repo’s default remote is **[bond0060/copyquatr](https://github.com/bond0060/copyquatr)**.
 
-### 1) Create the VM (GCP Console)
+### 方案 A：新建 VM（默认宿主机 80）
 
 1. **Compute Engine → VM instances → Create instance**（Ubuntu 22.04 LTS 即可）。  
-2. 防火墙：在 VPC 防火墙或实例的 **网络标记** 上放行 **TCP 80**（若改用 `HOST_PORT=8080` 则放行 8080）。  
-3. 记下 **外部 IP**。
-
-### 2) SSH 上机器后执行（推荐：仓库内脚本）
+2. **防火墙**：放行 **TCP 80**。  
+3. SSH 上机器：
 
 ```bash
 sudo apt-get update && sudo apt-get install -y git
@@ -64,26 +62,40 @@ cd copyquatr
 bash deploy/gce-first-install.sh
 ```
 
-脚本会安装 Docker（若缺失）、`docker build`（构建里会跑 `npm run sync:next-events`）、并用 `serve -s` 在容器 **8080** 对外映射到宿主 **`HOST_PORT`（默认 80）**。
+访问：`http://<外部IP>/`
 
-浏览器访问：`http://<外部IP>/`
+### 方案 B：共用已有 VM（省机器，默认 8080）
 
-### 3) 以后更新版本
+同一台 VM 上 **80 常被其他项目占用**，用 **`deploy/gce-shared-vm-install.sh`**，默认把服务绑在 **8080**：
 
 ```bash
-cd copyquatr   # 与 git clone 后的目录一致
-bash deploy/gce-update.sh
+sudo apt-get update && sudo apt-get install -y git   # 若尚未安装 git
+git clone https://github.com/bond0060/copyquatr.git
+cd copyquatr
+bash deploy/gce-shared-vm-install.sh
 ```
+
+访问：`http://<同一外网 IP>:8080/`
+
+**防火墙**：在 **VPC 网络 → 防火墙** 为这台 VM 的 **网络标记** 增加 **TCP 8080** 入站（仅有 `tcp:80` 的规则不会让 8080 通）。
+
+端口被占用时可换：`HOST_PORT=8090 bash deploy/gce-shared-vm-install.sh`  
+容器名冲突时：`CONTAINER=copyquartr-web-2 bash deploy/gce-shared-vm-install.sh`
+
+### 更新版本
+
+- 方案 A：`cd copyquatr && bash deploy/gce-update.sh`  
+- 方案 B：`cd copyquatr && bash deploy/gce-shared-vm-update.sh`
 
 ### 环境变量（可选）
 
 | 变量 | 默认 | 说明 |
 |------|------|------|
-| `HOST_PORT` | `80` | 宿主机端口 |
+| `HOST_PORT` | `80`（`gce-first-install`）/ **`8080`（`gce-shared-vm-*`）** | 宿主机端口 |
 | `IMAGE` | `copyquartr` | 镜像名 |
-| `CONTAINER` | `copyquartr-web` | 容器名 |
+| `CONTAINER` | `copyquartr-web` | 容器名（同一主机须唯一） |
 
-示例：`HOST_PORT=8080 bash deploy/gce-first-install.sh`
+手动示例：`HOST_PORT=8090 bash deploy/gce-first-install.sh`
 
 - SPA 路由由 [`serve -s`](https://github.com/vercel/serve) 处理（刷新子路径可用）。
 - Docker 构建阶段会执行 `npm run sync:next-events`，`next-events.json` 与构建时网络一致。
